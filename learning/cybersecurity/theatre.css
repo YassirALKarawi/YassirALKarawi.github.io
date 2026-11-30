@@ -9,3 +9,33 @@ footer{background:#0a1d25;border-top:1px solid var(--line)}.advance{background:#
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 
 #screen:has(#subject) h1.long-title{font-size:clamp(25px,min(3.25vw,5.7vh),67px)}
+
+/* The diagram owns the stage; its explanation sits directly underneath. */
+#screen{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:stretch;gap:0;padding:1vh clamp(16px,5vw,92px) 1.4vh;background:radial-gradient(ellipse at 50% 29%,#1b4348,#0b2027 58%,#091a22)}
+#screen figure{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+#illustration{min-height:0;height:100%;width:100%}
+#illustration>svg{width:100%;height:100%;max-height:none;overflow:hidden}
+#screen figcaption{font-size:clamp(12px,.9vw,16px);min-height:28px}
+#screen .words{width:min(100%,1150px);max-width:none;margin:0 auto;padding:9px 0 2px;border-top:1px solid #355056;display:block}
+#screen .subject{font-size:clamp(11px,.85vw,15px);gap:7px}
+#screen .subject i{width:20px}
+#screen h1,#screen:has(#subject) h1.long-title{font-size:clamp(21px,min(2.1vw,3.9vh),39px);margin:.12em 0;line-height:1.4}
+#screen .words>p{font-size:clamp(15px,1.12vw,22px);line-height:1.62}
+#screen .example{display:block;margin:3px 0 0;padding:0;border:0;color:#eaca95}
+.example summary{cursor:pointer;width:max-content;font-size:clamp(12px,.88vw,16px)}
+.example>div{display:flex;align-items:center;gap:8px}
+#screen .example p{font-size:clamp(13px,1vw,19px);line-height:1.5}
+.example .ui-icon{width:16px;height:16px}
+@media(max-width:740px) and (orientation:portrait){
+ #screen{padding:8px 4vw;grid-template-rows:minmax(170px,1fr) auto}
+ #screen h1,#screen:has(#subject) h1.long-title{font-size:clamp(20px,5vw,29px)}
+ #screen .words>p{font-size:15px}
+ #screen figcaption{font-size:12px;line-height:1.5}
+ #screen .words{padding-top:8px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #screen{padding:0 5vw 3px;grid-template-rows:minmax(125px,1fr) auto}
+ #screen .words{padding:3px 0}#screen .words>p{font-size:13px;line-height:1.4}
+ #screen h1,#screen:has(#subject) h1.long-title{font-size:18px}
+ #screen figcaption{min-height:16px;font-size:11px}
+}

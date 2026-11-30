@@ -101,13 +101,46 @@ function platform(){let lines='';for(let x=-350;x<750;x+=34)lines+='<path d="M'+
 function packet(d,color='#9bffdb',dur=3){if(reduce.matches)return '';return [0,1].map(j=>'<circle r="4" fill="'+color+'"><animateMotion path="'+d+'" dur="'+dur+'s" begin="-'+(j*dur/2)+'s" repeatCount="indefinite"/></circle>').join('')}
 function route(d,kind='ok'){const c=kind==='stop'?'#f3b178':'#72d9bc';return '<path d="'+d+'" fill="none" stroke="#0c2329" stroke-width="11"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.8" opacity=".85"/>'+packet(d,c)}
 const loc=(x,y,size,body)=>'<g transform="translate('+x+' '+y+') scale('+size+')">'+body+'</g>';
-function laptop(sym='UserRound'){let keys='';for(let j=0;j<3;j++)for(let k=0;k<9;k++)keys+='<rect x="'+(-54+k*12+j*2)+'" y="'+(11+j*5)+'" width="9" height="3" rx=".8" fill="#182d35"/>';return '<ellipse cx="0" cy="34" rx="98" ry="12" fill="#081a21" opacity=".6"/><path d="M-76 5v-100q0-7 7-7H67q7 0 7 7V5Z" fill="url(#metal)" stroke="#829796" stroke-width="2"/><rect x="-69" y="-94" width="135" height="91" rx="3" fill="url(#glass)"/>'+svgIcon(sym,-25,-79,45)+smallText(0,-13,'نظام المؤسسة','#bddecf',10)+'<circle cx="0" cy="-98" r="1.8" fill="#172629"/><path d="M-76 5H74l23 26q0 5-6 6H-89q-7 0-7-6Z" fill="url(#metal)" stroke="#7c9392"/>'+keys+'<path d="M-22 27h41l4 5h-50Z" fill="#33494e"/>'}
-function server(){let bays='';for(let j=0;j<4;j++){let y=-127+j*30;bays+='<rect x="-53" y="'+y+'" width="102" height="25" rx="3" fill="url(#slate)" stroke="#688082"/><rect x="-46" y="'+(y+5)+'" width="59" height="15" rx="1" fill="url(#mesh)"/><path d="M23 '+(y+8)+'h12" stroke="#8ba7a2"/>'+led(40,y+13,'#77ebc6',-j*.32)}return '<ellipse cy="14" rx="74" ry="13" fill="#091d22" opacity=".7"/><path d="M-60-136l22-15H73l-20 15Z" fill="#6a8281" stroke="#788e8a"/><path d="M53-136l20-15V-4L53 11Z" fill="#20383d" stroke="#52686a"/><rect x="-60" y="-136" width="113" height="147" rx="3" fill="url(#metal)" stroke="#839593"/>'+bays}
-function documentCard(icon='FileText',label='سجل البيانات'){return '<path d="M-48-113h75l21 23V21h-96Z" fill="#859f98" transform="translate(5 4)"/><path d="M-48-113h75l21 23V21h-96Z" fill="url(#paper)" stroke="#faf4dd"/><path d="M27-113v23h21" fill="#97ada4"/>'+svgIcon(icon,-20,-96,35,'#2b655d')+smallText(0,-38,label,'#1e4544',13)+'<path d="M-30-23h60m-60 10h47m-47 10h54" stroke="#80958a" stroke-width="3"/><path class="scan" d="M-44-27h87" stroke="#1a9c81" stroke-width="2" opacity=".8"/>'}
-function consoleUnit(icon,label){return '<ellipse cy="20" rx="65" ry="10" fill="#0c2025" opacity=".7"/><path d="M-49-100l12-10h86l-8 10Z" fill="#87928c"/><path d="M41-100l8-10v117l-8 8Z" fill="#263d42"/><rect x="-49" y="-100" width="90" height="115" rx="8" fill="url(#metal)" stroke="#90a7a0"/><rect x="-42" y="-90" width="76" height="77" rx="5" fill="url(#glass)"/>'+svgIcon(icon,-27,-81,46)+led(22,0)+smallText(-6,-22,label,'#d1e4d6',9)+'<path d="M-37 1h23" stroke="#192d33" stroke-width="3"/>'}
-function shield(){return '<g class="hovering"><path d="M0-86l46 17v36c0 31-23 51-46 60-23-9-46-29-46-60v-36Z" fill="#245b57" transform="translate(5 3)"/><path d="M0-86l46 17v36c0 31-23 51-46 60-23-9-46-29-46-60v-36Z" fill="url(#badge)" stroke="#b7f5d9" stroke-width="2"/>'+svgIcon('LockKeyhole',-18,-54,36,'#113e40')+'</g>'}
-function disk(){return '<ellipse cy="17" rx="66" ry="11" fill="#092027"/>'+[0,1,2].map(j=>{let y=-15-j*27;return '<path d="M-51 '+(y-16)+'a51 15 0 0 0 102 0v21a51 15 0 0 1-102 0Z" fill="url(#metal)" stroke="#72938f"/><ellipse cy="'+(y-16)+'" rx="51" ry="15" fill="#638583" stroke="#92aaa0"/>'+led(33,y+9)}).join('')}
-function mail(){return '<g class="hovering"><path d="M-63-78h126v88H-63Z" fill="url(#paper)" stroke="#e8dcc3"/><path d="M-62-77L0-26l62-51m-125 87l45-40m81 40L18-30" stroke="#809788" stroke-width="3" fill="none"/><circle cx="48" cy="-70" r="17" fill="#d7985a"/>'+smallText(48,-64,'!','#172b2e',20)+'</g>'}
+// Keep each component in a useful resting pose when reduced motion is requested.
+function part(shape, type, values, duration=4, delay=0){
+ const animation=reduce.matches?'':'<animateTransform attributeName="transform" type="'+type+'" values="'+values+'" dur="'+duration+'s" begin="-'+delay+'s" repeatCount="indefinite"/>';
+ return '<g>'+animation+shape+'</g>';
+}
+function morph(path, poses, duration, attrs){
+ const animation=reduce.matches?'':'<animate attributeName="d" values="'+poses.join(';')+'" dur="'+duration+'s" repeatCount="indefinite"/>';
+ return '<path d="'+path+'" '+attrs+'>'+animation+'</path>';
+}
+function animatedIcon(name,x,y,size,color){
+ const ink=color||'#9be8d1';
+ if(name==='LockKeyhole'){
+  const shackle=morph('M6 11V8a6 6 0 0 1 12 0v3',['M6 11V8a6 6 0 0 1 12 0v3','M6 11V4a6 6 0 0 1 12 0v1','M6 11V4a6 6 0 0 1 12 0v1','M6 11V8a6 6 0 0 1 12 0v3','M6 11V8a6 6 0 0 1 12 0v3'],4,'fill="none" stroke="'+ink+'" stroke-width="2.4"');
+  return loc(x,y,size/24,shackle+'<rect x="2" y="10" width="20" height="14" rx="3" fill="'+ink+'"/><path d="M12 15v4" stroke="#193e43" stroke-width="2.4"/>');
+ }
+ if(name==='Unplug'){
+  const end='<path d="M-9-5h9v10h-9zm9 2h4m-4 6h4" fill="none" stroke="'+ink+'" stroke-width="2"/>';
+  return loc(x+size/2,y+size/2,size/30,part(loc(-2,0,1,end),'translate','-4 0;-4 0;-9 0;-9 0;-4 0',3.8)+'<g transform="rotate(180)">'+part(loc(-3,0,1,end),'translate','-4 0;-4 0;-9 0;-9 0;-4 0',3.8)+'</g>');
+ }
+ if(name==='Activity'){
+  return loc(x,y,size/30,morph('M0 17L6 17L10 7L15 26L20 12L24 17L30 17',['M0 17L6 17L10 7L15 26L20 12L24 17L30 17','M0 17L6 17L10 14L15 18L20 15L24 17L30 17','M0 17L6 17L10 3L15 28L20 10L24 17L30 17','M0 17L6 17L10 7L15 26L20 12L24 17L30 17'],2.4,'fill="none" stroke="'+ink+'" stroke-width="2.2"'));
+ }
+ if(['BadgeCheck','FileCheck','ClipboardCheck'].includes(name)){
+  return part(svgIcon(name,x,y,size,ink),'translate','0 -12;0 -12;0 3;0 0;0 0;0 -12',4.8);
+ }
+ return part(svgIcon(name,x,y,size,ink),'translate','0 0;4 -4;0 -7;-4 -3;0 0',4.8);
+}
+function laptop(sym='UserRound'){let keys='';for(let j=0;j<3;j++)for(let k=0;k<9;k++)keys+='<rect x="'+(-54+k*12+j*2)+'" y="'+(11+j*5)+'" width="9" height="3" rx=".8" fill="#182d35"/>';return '<ellipse cx="0" cy="34" rx="98" ry="12" fill="#081a21" opacity=".6"/>'+part('<path d="M-76 5v-100q0-7 7-7H67q7 0 7 7V5Z" fill="url(#metal)" stroke="#829796" stroke-width="2"/><rect x="-69" y="-94" width="135" height="91" rx="3" fill="url(#glass)"/>'+animatedIcon(sym,-25,-79,45)+smallText(0,-13,'نظام المؤسسة','#bddecf',10)+'<circle cx="0" cy="-98" r="1.8" fill="#172629"/>','scale','1 1;1 .79;1 .79;1 1;1 1',5.4)+'<path d="M-76 5H74l23 26q0 5-6 6H-89q-7 0-7-6Z" fill="url(#metal)" stroke="#7c9392"/>'+keys+'<path d="M-22 27h41l4 5h-50Z" fill="#33494e"/>'}
+function server(){let bays='';for(let j=0;j<4;j++){let y=-127+j*30;bays+=part('<rect x="-53" y="'+y+'" width="102" height="25" rx="3" fill="url(#slate)" stroke="#688082"/><rect x="-46" y="'+(y+5)+'" width="59" height="15" rx="1" fill="url(#mesh)"/><path d="M23 '+(y+8)+'h12" stroke="#8ba7a2"/>'+led(40,y+13,'#77ebc6',-j*.32),'translate','0 0;0 0;-9 5;-9 5;0 0;0 0',5.4,j*1.18)}return '<ellipse cy="14" rx="74" ry="13" fill="#091d22" opacity=".7"/><path d="M-60-136l22-15H73l-20 15Z" fill="#6a8281" stroke="#788e8a"/><path d="M53-136l20-15V-4L53 11Z" fill="#20383d" stroke="#52686a"/><rect x="-60" y="-136" width="113" height="147" rx="3" fill="url(#metal)" stroke="#839593"/>'+bays}
+function documentCard(icon='FileText',label='سجل البيانات'){return part('<path d="M-48-113h75l21 23V21h-96Z" fill="#859f98" transform="translate(5 4)"/><path d="M-48-113h75l21 23V21h-96Z" fill="url(#paper)" stroke="#faf4dd"/><path d="M27-113v23h21" fill="#97ada4"/>'+animatedIcon(icon,-20,-96,35,'#2b655d')+smallText(0,-38,label,'#1e4544',13)+'<path d="M-30-23h60m-60 10h47m-47 10h54" stroke="#80958a" stroke-width="3"/><path class="scan" d="M-44-27h87" stroke="#1a9c81" stroke-width="2" opacity=".8"/>','rotate','-3 0 15;0 0 15;2 0 15;0 0 15;-3 0 15',6)}
+function consoleUnit(icon,label){return '<ellipse cy="20" rx="65" ry="10" fill="#0c2025" opacity=".7"/><path d="M-49-100l12-10h86l-8 10Z" fill="#87928c"/><path d="M41-100l8-10v117l-8 8Z" fill="#263d42"/><rect x="-49" y="-100" width="90" height="115" rx="8" fill="url(#metal)" stroke="#90a7a0"/><rect x="-42" y="-90" width="76" height="77" rx="5" fill="url(#glass)"/>'+animatedIcon(icon,-27,-81,46)+led(22,0)+smallText(-6,-22,label,'#d1e4d6',9)+'<path d="M-37 1h23" stroke="#192d33" stroke-width="3"/>'}
+function shield(){return '<g class="hovering"><path d="M0-86l46 17v36c0 31-23 51-46 60-23-9-46-29-46-60v-36Z" fill="#245b57" transform="translate(5 3)"/><path d="M0-86l46 17v36c0 31-23 51-46 60-23-9-46-29-46-60v-36Z" fill="url(#badge)" stroke="#b7f5d9" stroke-width="2"/>'+animatedIcon('LockKeyhole',-18,-54,36,'#113e40')+'</g>'}
+function disk(){return '<ellipse cy="17" rx="66" ry="11" fill="#092027"/>'+[0,1,2].map(j=>{let y=-15-j*27;return part('<path d="M-51 '+(y-16)+'a51 15 0 0 0 102 0v21a51 15 0 0 1-102 0Z" fill="url(#metal)" stroke="#72938f"/><ellipse cy="'+(y-16)+'" rx="51" ry="15" fill="#638583" stroke="#92aaa0"/>'+led(33,y+9),'translate','0 0;0 '+(-j*8)+';0 '+(-j*8)+';0 0;0 0',4.5)}).join('')}
+function mail(){
+ const shut='M-63-78L0-29L63-78Z',open='M-63-78L0-125L63-78Z';
+ const rear=morph(open,[open,open,shut,shut,open],5.4,'fill="#c8ab7e" stroke="#e7d7b8"');
+ const note=part('<rect x="-49" y="-76" width="98" height="72" rx="4" fill="#fff3d6"/><path d="M-36-62h61m-61 10h49m-49 10h54" stroke="#80938b" stroke-width="3"/>','translate','0 -28;0 -25;0 10;0 10;0 -28',5.4);
+ const pocket='<path d="M-63-78L0-30l63-48v88H-63Z" fill="url(#paper)" stroke="#e7d7b8"/><path d="M-62 10l48-40m76 40L15-30" fill="none" stroke="#87998c" stroke-width="2"/>';
+ return rear+note+pocket+part('<circle cx="50" cy="-54" r="15" fill="#f2ad6d"/>'+smallText(50,-49,'!','#243136',20),'translate','0 0;0 -5;0 0;0 0',2.7);
+}
 function label(x,y,t){return '<g>'+smallText(x,y,t,'#e0eee5',17)+'</g>'}
 const amber='#efb270';
 function artwork(i){
@@ -123,7 +156,7 @@ function artwork(i){
  if(i===7)chain([documentCard('FileText','سياسة الوصول'),'تحديد السياسة'],[consoleUnit('Fingerprint','إدارة الهوية'),'تنفيذ المسؤولية'],[documentCard('ClipboardCheck','مراجعة الالتزام'),'الرقابة']);
  if(i===8)chain([documentCard('ScanLine','سجل المخاطر'),'تقدير الخطر'],[consoleUnit('BadgeCheck','قرار المعالجة'),'قرار مخوّل'],[documentCard('History','موعد المراجعة'),'متابعة الخطر المتبقي']);
  if(i===9)chain([consoleUnit('Activity','مؤشر الأداء'),'قياس الأداء'],[documentCard('ClipboardCheck','نتيجة التدقيق'),'مراجعة الفجوة'],[consoleUnit('FileCheck','إعادة الاختبار'),'التحقق من التحسن']);
- return '<svg viewBox="0 0 690 442" role="img" aria-label="'+pages[i].caption+'">'+defs+platform()+wires+objects+labels+'</svg>'
+ return '<svg viewBox="0 50 690 289" role="img" aria-label="'+pages[i].caption+'">'+defs+platform()+wires+objects+labels+'</svg>'
 }
 const $=id=>document.getElementById(id);
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -141,7 +174,7 @@ function display(){
  document.title=page.title+' · الأمن السيبراني | د. ياسر الأمين';
  Array.from($('progress').children).forEach((b,i)=>b.setAttribute('aria-current',i===index?'step':'false'));
  Array.from($('list').children).forEach((b,i)=>b.setAttribute('aria-current',i===index?'page':'false'));
- const main=$('screen');main.classList.remove('enter');void main.offsetWidth;main.classList.add('enter');main.scrollTop=0;
+ const example=document.querySelector('.example');example.open=false;const main=$('screen');main.classList.remove('enter');void main.offsetWidth;main.classList.add('enter');main.scrollTop=0;
 }
 function go(i){if(i<0||i>=pages.length||i===index)return;index=i;history.pushState(null,'','#'+pages[i].id);display()}
 pages.forEach((page,i)=>{
