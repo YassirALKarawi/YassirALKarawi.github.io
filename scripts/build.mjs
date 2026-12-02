@@ -8,8 +8,10 @@ import { course as learningCourse } from "./learning-curriculum.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const siteUrl = "https://yassiralkarawi.github.io";
-const author = "Yassir AL-Karawi";
-const profileImage = "https://avatars.githubusercontent.com/u/214294900?v=4";
+const author = "Yassir Al-Karawi";
+const professionalName = "Dr. Yassir Al-Ameen";
+const authorAliases = ["Yassir AL-Karawi", "Yassir Ameen Ahmed Al-Karawi", "Yassir Al-Ameen", "Dr. Yassir Al-Ameen", "Y. AL-Karawi", "Y. Al-Karawi", "Yassir A. Ahmad", "Yassir A. Ahmed", "YA Ahmad", "YA Ahmed Al-Karawi", "Karawi-AL Yassir", "ALK Yassir"];
+const profileImage = `${siteUrl}/assets/yassir-personal.jpg`;
 const siteUpdated = "2026-10-04";
 const researchExpertise = ["Cybersecurity", "Artificial Intelligence", "Deep Learning", "Machine Learning", "Reinforcement Learning", "Quantum Neural Networks", "Open RAN", "5G", "6G", "Digital Twins", "Quantum Communications", "Quantum Key Distribution", "Optical Performance Monitoring", "Wireless Communications"];
 const orcidUrl = "https://orcid.org/0000-0003-2959-3893";
@@ -17,6 +19,8 @@ const openAlexUrl = "https://openalex.org/A5012826964";
 const scholarUrl = "https://scholar.google.com/citations?hl=en&user=Dg_tAlkAAAAJ&view_op=list_works&sortby=pubdate";
 const authorIdentityUrls = [
   orcidUrl,
+  "https://sciprofiles.com/profile/YassirAlKarawi",
+  "https://www.researchgate.net/profile/Yassir-Al-Karawi",
   openAlexUrl,
   scholarUrl,
   "https://www.scopus.com/authid/detail.uri?authorId=58954746100",
@@ -441,17 +445,19 @@ for (const pub of publications) {
 }
 
 const profiles = [
-  ["Google Scholar", "Citation profile", "https://scholar.google.com/citations?hl=en&user=Dg_tAlkAAAAJ&view_op=list_works&sortby=pubdate"],
   ["ORCID", "0000-0003-2959-3893", "https://orcid.org/0000-0003-2959-3893"],
+  ["SciProfiles", "Research profile and scholarly network", "https://sciprofiles.com/profile/YassirAlKarawi"],
+  ["Google Scholar", "Citation profile", "https://scholar.google.com/citations?hl=en&user=Dg_tAlkAAAAJ&view_op=list_works&sortby=pubdate"],
+  ["ResearchGate", "Publications and research activity", "https://www.researchgate.net/profile/Yassir-Al-Karawi"],
   ["Scopus", "Author ID 58954746100", "https://www.scopus.com/authid/detail.uri?authorId=58954746100"],
   ["Web of Science", "ResearcherID O-2498-2016", "https://www.webofscience.com/wos/author/record/O-2498-2016"],
   ["OpenAlex", "Author ID A5012826964", "https://openalex.org/A5012826964"],
   ["Semantic Scholar", "AI-powered research profile", "https://www.semanticscholar.org/author/Yassir-Al%E2%80%90Karawi/1414260996"],
-  ["Academia.edu", "17 uploaded papers", "https://uodiyala.academia.edu/YassirAAhmad"],
+  ["Academia.edu", "Research profile", "https://uodiyala.academia.edu/YassirAAhmad"],
   ["GitHub", "@YassirALKarawi", "https://github.com/YassirALKarawi"],
   ["LinkedIn", "Professional profile", "https://www.linkedin.com/in/yassir-ameen-al-karawi-67501243/"],
   ["Facebook", "Public profile", "https://web.facebook.com/yassir.ameen.al.karawi"],
-  ["University of Diyala", "Institutional profile", "https://engineering.uodiyala.edu.iq/?page_id=34421&lang=en"]
+  ["University of Diyala", "Faculty directory", "https://engineering.uodiyala.edu.iq/?page_id=17026"]
 ];
 
 function escapeHtml(value = "") {
@@ -631,9 +637,9 @@ function nav(active = "") {
   return `<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container nav-shell">
-    <a class="wordmark" href="/" aria-label="Yassir AL-Karawi home">
+    <a class="wordmark" href="/" aria-label="Dr. Yassir Al-Ameen home">
       <span class="wordmark-mark">YA</span>
-      <span><strong>Yassir AL-Karawi</strong><small>Communications Engineering</small></span>
+      <span><strong>${professionalName}</strong><small>Communications Engineering</small></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span><b>Menu</b></button>
     <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
@@ -648,13 +654,13 @@ function footer() {
   return `<footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <a class="wordmark footer-mark" href="/"><span class="wordmark-mark">YA</span><span><strong>Yassir AL-Karawi</strong><small>Assistant Professor · University of Diyala</small></span></a>
+      <a class="wordmark footer-mark" href="/"><span class="wordmark-mark">YA</span><span><strong>${professionalName}</strong><small>Communications Engineering · Research &amp; Teaching</small></span></a>
       <p class="footer-note">Research in cybersecurity, artificial intelligence, deep learning, Open RAN, 5G/6G, digital twins, quantum communications and optical networks.</p>
     </div>
-    <div><h2>Academic identity</h2><a href="https://orcid.org/0000-0003-2959-3893">ORCID</a><a href="https://scholar.google.com/citations?hl=en&amp;user=Dg_tAlkAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a><a href="https://www.scopus.com/authid/detail.uri?authorId=58954746100">Scopus</a></div>
+    <div><h2>Academic identity</h2><a href="https://orcid.org/0000-0003-2959-3893" rel="me">ORCID</a><a href="https://sciprofiles.com/profile/YassirAlKarawi" rel="me">SciProfiles</a><a href="https://scholar.google.com/citations?hl=en&amp;user=Dg_tAlkAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="me">Google Scholar</a><a href="https://www.researchgate.net/profile/Yassir-Al-Karawi" rel="me">ResearchGate</a><a href="https://www.scopus.com/authid/detail.uri?authorId=58954746100">Scopus</a></div>
     <div><h2>Connect</h2><a href="https://uodiyala.academia.edu/YassirAAhmad">Academia.edu</a><a href="https://www.linkedin.com/in/yassir-ameen-al-karawi-67501243/">LinkedIn</a><a href="https://web.facebook.com/yassir.ameen.al.karawi">Facebook</a><a href="https://github.com/YassirALKarawi">GitHub</a><a href="mailto:yassir_al-karawi_eng@uodiyala.edu.iq">Email</a></div>
   </div>
-  <div class="container footer-bottom"><span>© <span data-year></span> Yassir AL-Karawi</span><span>Recommended citation name: <strong>Yassir AL-Karawi</strong></span></div>
+  <div class="container footer-bottom"><span>© <span data-year></span> ${professionalName}</span><span>Publication name: <strong>${author}</strong></span></div>
 </footer>
 <script src="/assets/app.js?v=${siteUpdated}" defer></script>`;
 }
@@ -692,7 +698,7 @@ function homePage() {
     "@type": "Person",
     "@id": `${siteUrl}/#person`,
     name: author,
-    alternateName: ["Yassir Al-Karawi", "Yassir Ameen Ahmed Al-Karawi", "Y. AL-Karawi", "Yassir A. Ahmad", "YA Ahmad", "Karawi-AL Yassir"],
+    alternateName: authorAliases,
     honorificPrefix: "Dr.",
     jobTitle: "Assistant Professor of Communications Engineering",
     image: profileImage,
@@ -704,7 +710,7 @@ function homePage() {
       { "@type": "CollegeOrUniversity", name: "Universiti Teknologi Malaysia" },
       { "@type": "CollegeOrUniversity", name: "University of Technology, Iraq" }
     ],
-    sameAs: profiles.map(profile => profile[2]),
+    sameAs: profiles.filter(profile => profile[0] !== "University of Diyala").map(profile => profile[2]),
     identifier: [
       { "@type": "PropertyValue", propertyID: "ORCID", value: "0000-0003-2959-3893" },
       { "@type": "PropertyValue", propertyID: "Scopus Author ID", value: "58954746100" },
@@ -714,7 +720,7 @@ function homePage() {
     knowsAbout: researchExpertise
   }, 2);
   const description = "Academic homepage of Dr. Yassir AL-Karawi, Assistant Professor of Communications Engineering at the University of Diyala, researching Open RAN, 5G/6G, quantum communications, AI-native networks, and optical systems.";
-  return `${head({ title: "Yassir AL-Karawi | Cybersecurity, AI & Deep Learning", description: "Yassir AL-Karawi: cybersecurity, artificial intelligence, deep learning, Open RAN and 6G research. Explore published papers, DOIs, abstracts and citations.", extra: `<link rel="stylesheet" href="/assets/teaching-directory.css?v=directory2"><link rel="me" href="https://orcid.org/0000-0003-2959-3893"><script type="application/ld+json">${personJson}</script>` })}
+  return `${head({ title: "Dr. Yassir Al-Ameen | Yassir Al-Karawi — Research & Teaching", description: "Dr. Yassir Al-Ameen, publishing as Yassir Al-Karawi: cybersecurity, AI, Open RAN, 6G and quantum communications. Research papers, software, courses and virtual labs.", extra: `<link rel="stylesheet" href="/assets/teaching-directory.css?v=directory2"><link rel="me" href="https://orcid.org/0000-0003-2959-3893"><link rel="me" href="https://sciprofiles.com/profile/YassirAlKarawi"><script type="application/ld+json">${personJson}</script>` })}
 <body>${nav("Home")}
 <main id="main">
   <section class="hero">
@@ -723,7 +729,7 @@ function homePage() {
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Cybersecurity · Artificial Intelligence · 6G Networks</p>
         <h1>Advancing cybersecurity and <em>intelligent networks.</em></h1>
-        <p class="hero-lead">I am <strong>Dr. Yassir AL-Karawi</strong>, Assistant Professor at the University of Diyala. My research connects cybersecurity, artificial intelligence (AI), deep learning and quantum neural networks with Open RAN, 6G communications, digital twins and optical performance monitoring.</p>
+        <p class="hero-lead">I am <strong>${professionalName}</strong>, publishing as <strong>${author}</strong>, an Assistant Professor of Communications Engineering at the University of Diyala. My research connects cybersecurity, artificial intelligence, deep learning and quantum neural networks with Open RAN, 6G communications, digital twins and optical performance monitoring.</p>
         <div class="hero-actions"><a class="button primary" href="${instrumentBench('en')}">Open electronics bench</a><a class="button secondary" href="#teaching">Courses &amp; labs</a><a class="button secondary" href="#research">Research &amp; publications</a></div>
         <div class="identity-line"><span>ORCID</span><a href="https://orcid.org/0000-0003-2959-3893">0000-0003-2959-3893</a><i></i><span>IEEE member</span></div>
       </div>
@@ -750,7 +756,7 @@ function homePage() {
   <section class="section journey-section">
     <div class="container"><div class="section-heading"><div><p class="section-label">Academic path</p><h2>Education &amp; affiliation</h2></div><p>A communications-engineering pathway spanning Iraq, Malaysia, and the United Kingdom.</p></div>
       <div class="timeline">
-        <article><span>2024</span><div><h3>Ph.D., Electronic &amp; Electrical Engineering</h3><p>Brunel University of London · Thesis on quality of service in quantum-oriented Open RAN for 5G and 6G.</p></div></article>
+        <article><span>2024</span><div><h3>Ph.D., Electronic &amp; Electrical Engineering</h3><p>Brunel University of London · <a href="https://bura.brunel.ac.uk/handle/2438/29284">Thesis on quality of service in quantum-oriented Open RAN for 5G and 6G</a>.</p></div></article>
         <article><span>2012</span><div><h3>M.Sc., Communications Engineering</h3><p>Universiti Teknologi Malaysia.</p></div></article>
         <article><span>2006–present</span><div><h3>University of Diyala</h3><p>Department of Communications Engineering, College of Engineering.</p></div></article>
         <article><span>2002</span><div><h3>B.Sc., Electronics &amp; Communications Engineering</h3><p>University of Technology, Iraq.</p></div></article>
@@ -759,7 +765,7 @@ function homePage() {
   </section>
 
   <section class="section profiles-section" id="profiles">
-    <div class="container"><div class="section-heading"><div><p class="section-label">Verified identity</p><h2>Research profiles</h2></div><p>Persistent identifiers and official profiles connecting publications across scholarly databases.</p></div>
+    <div class="container"><div class="section-heading"><div><p class="section-label">Academic identity</p><h2>Research profiles</h2></div><p>Find my research as Yassir Al-Karawi, Yassir A. Ahmad or Yassir A. Ahmed. ORCID connects these publication names.</p></div>
       <div class="profile-grid">${profiles.map(([name, id, url]) => `<a class="profile-link" href="${escapeHtml(url)}"><span>${icon("id")}</span><div><strong>${escapeHtml(name)}</strong><small>${escapeHtml(id)}</small></div>${icon("external")}</a>`).join("")}</div>
     </div>
   </section>
@@ -924,20 +930,20 @@ const appJs = `import('/assets/site-navigation.mjs');
   document.querySelector('#clear-filters')?.addEventListener('click', () => { if (search) search.value = ''; [year, type, theme].filter(Boolean).forEach(control => control.value = 'all'); apply(); });
 })();`;
 
-const ogCard = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0b1f33"/><g fill="none" stroke="#1d5470" opacity=".6"><circle cx="1010" cy="60" r="310"/><circle cx="1010" cy="60" r="230"/><circle cx="1010" cy="60" r="150"/><path d="M0 510h1200M0 550h1200M0 590h1200"/></g><rect x="70" y="72" width="66" height="66" fill="none" stroke="#7fcac3"/><text x="103" y="114" text-anchor="middle" fill="#fff" font-family="Arial" font-size="22" font-weight="700">YA</text><text x="70" y="275" fill="#fff" font-family="Georgia" font-size="72">Yassir AL-Karawi</text><text x="70" y="335" fill="#7fcac3" font-family="Arial" font-size="25" letter-spacing="4">COMMUNICATIONS ENGINEERING</text><text x="70" y="405" fill="#b7c8d5" font-family="Arial" font-size="27">Cybersecurity · Artificial Intelligence · Deep Learning · 6G</text><rect x="70" y="474" width="150" height="5" fill="#e67832"/></svg>`;
+const ogCard = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0b1f33"/><g fill="none" stroke="#1d5470" opacity=".6"><circle cx="1010" cy="60" r="310"/><circle cx="1010" cy="60" r="230"/><circle cx="1010" cy="60" r="150"/><path d="M0 510h1200M0 550h1200M0 590h1200"/></g><rect x="70" y="72" width="66" height="66" fill="none" stroke="#7fcac3"/><text x="103" y="114" text-anchor="middle" fill="#fff" font-family="Arial" font-size="22" font-weight="700">YA</text><text x="70" y="275" fill="#fff" font-family="Georgia" font-size="72">${professionalName}</text><text x="70" y="335" fill="#7fcac3" font-family="Arial" font-size="25" letter-spacing="4">COMMUNICATIONS ENGINEERING</text><text x="70" y="405" fill="#b7c8d5" font-family="Arial" font-size="27">Cybersecurity · Artificial Intelligence · Deep Learning · 6G</text><rect x="70" y="474" width="150" height="5" fill="#e67832"/></svg>`;
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#0b1f33"/><text x="32" y="40" text-anchor="middle" fill="#fff" font-family="Arial" font-size="23" font-weight="800">YA</text><path d="M12 50h40" stroke="#e67832" stroke-width="4"/></svg>`;
-const manifest = JSON.stringify({ name: "Yassir AL-Karawi — Academic Homepage", short_name: "Yassir AL-Karawi", start_url: "/", display: "standalone", background_color: "#f7f5ef", theme_color: "#0b1f33", icons: [{ src: "/assets/favicon.svg", sizes: "any", type: "image/svg+xml" }] }, null, 2);
+const manifest = JSON.stringify({ name: "Dr. Yassir Al-Ameen — Research & Teaching", short_name: "Dr. Yassir Al-Ameen", start_url: "/", display: "standalone", background_color: "#f7f5ef", theme_color: "#0b1f33", icons: [{ src: "/assets/favicon.svg", sizes: "any", type: "image/svg+xml" }] }, null, 2);
 const machinePerson = {
   "@type": "Person",
   "@id": `${siteUrl}/#person`,
   name: author,
-  alternateName: ["Yassir Al-Karawi", "Yassir Ameen Ahmed Al-Karawi", "Y. AL-Karawi", "Y. Al-Karawi", "Yassir A. Ahmad", "YA Ahmed Al-Karawi", "ALK Yassir"],
+  alternateName: authorAliases,
   jobTitle: "Assistant Professor of Communications Engineering",
   affiliation: { "@type": "CollegeOrUniversity", name: "University of Diyala", department: "Department of Communications Engineering, College of Engineering", url: "https://uodiyala.edu.iq/" },
   email: "mailto:yassir_al-karawi_eng@uodiyala.edu.iq",
   image: profileImage,
   url: siteUrl,
-  sameAs: [...new Set([...authorIdentityUrls, ...profiles.map(profile => profile[2])])],
+  sameAs: [...new Set([...authorIdentityUrls, ...profiles.filter(profile => profile[0] !== "University of Diyala").map(profile => profile[2])])],
   identifier: [
     { "@type": "PropertyValue", propertyID: "ORCID", value: "0000-0003-2959-3893", url: orcidUrl },
     { "@type": "PropertyValue", propertyID: "Scopus Author ID", value: "58954746100" },
@@ -963,10 +969,13 @@ const llms = `# Yassir AL-Karawi — Published Research
 
 ## Author identity
 
-- Canonical name: Yassir AL-Karawi
-- Name variants: Yassir Al-Karawi; Yassir Ameen Ahmed Al-Karawi; Y. AL-Karawi; Y. Al-Karawi; Yassir A. Ahmad; YA Ahmed Al-Karawi; ALK Yassir
+- Publication name: ${author}
+- Professional name: ${professionalName}
+- Name variants: ${authorAliases.join("; ")}
 - Affiliation: Department of Communications Engineering, College of Engineering, University of Diyala, Diyala, Iraq
 - ORCID: ${orcidUrl}
+- SciProfiles: https://sciprofiles.com/profile/YassirAlKarawi
+- ResearchGate: https://www.researchgate.net/profile/Yassir-Al-Karawi
 - OpenAlex: ${openAlexUrl}
 - Google Scholar: ${scholarUrl}
 - Scopus Author ID: https://www.scopus.com/authid/detail.uri?authorId=58954746100
@@ -1023,9 +1032,27 @@ Allow: /
 
 Sitemap: ${siteUrl}/sitemap.xml
 `;
-const readme = `# Yassir AL-Karawi — Academic Homepage
+const readme = `# ${professionalName} — Research & Teaching
 
-Static, accessible, and search-friendly academic website for **Dr. Yassir AL-Karawi**.
+Personal academic website of **${professionalName}**, an Assistant Professor of Communications Engineering at the University of Diyala, Iraq. I publish as **${author}**; earlier publications also use **Yassir A. Ahmad** and **Yassir A. Ahmed**.
+
+My research connects cybersecurity, artificial intelligence, Open RAN and 6G networks, digital twins, quantum communications, and optical performance monitoring. I also develop interactive courses, virtual laboratories, and reproducible research software.
+
+**[Personal website](https://yassiralkarawi.github.io/) · [Publications](https://yassiralkarawi.github.io/publications.html) · [Courses and labs](https://yassiralkarawi.github.io/learning/?lang=en)**
+
+## Researcher identity
+
+| Profile | Identifier or link |
+| --- | --- |
+| ORCID | [0000-0003-2959-3893](https://orcid.org/0000-0003-2959-3893) |
+| SciProfiles | [Yassir Al-Karawi](https://sciprofiles.com/profile/YassirAlKarawi) |
+| Google Scholar | [Dg_tAlkAAAAJ](https://scholar.google.com/citations?user=Dg_tAlkAAAAJ&hl=en) |
+| ResearchGate | [Yassir Al-Karawi](https://www.researchgate.net/profile/Yassir-Al-Karawi) |
+| Scopus | [58954746100](https://www.scopus.com/authid/detail.uri?authorId=58954746100) |
+| Web of Science | [O-2498-2016](https://www.webofscience.com/wos/author/record/O-2498-2016) |
+| LinkedIn | [Professional profile](https://www.linkedin.com/in/yassir-ameen-al-karawi-67501243/) |
+
+The ORCID record links the publication-name variants to the same researcher. Author names in individual publication citations are preserved as published.
 
 ## What is included
 
@@ -1038,6 +1065,7 @@ Static, accessible, and search-friendly academic website for **Dr. Yassir AL-Kar
 - AI-readable llms.txt and a linked-data scholarly graph
 - Verified open-full-text links from institutional repositories and publisher pages
 - Verified scholarly and professional profile links
+- A direct link to the [Brunel Ph.D. thesis](https://bura.brunel.ac.uk/handle/2438/29284)
 - Sitemap, robots.txt, RSS, manifest, and social preview assets
 
 ## Local preview
@@ -1060,7 +1088,7 @@ Validate the generated site with:
 node scripts/check.mjs
 \`\`\`
 
-The site is designed for the GitHub Pages user repository \`YassirALKarawi/YassirALKarawi.github.io\` and requires no build action on GitHub.
+The site is designed for the GitHub Pages user repository \`YassirALKarawi/YassirALKarawi.github.io\` and requires no build action on GitHub. Edit shared identity and profile links in \`scripts/build.mjs\`, then rebuild so the homepage, publication pages, and structured metadata stay consistent.
 `;
 const citation = `cff-version: 1.2.0
 message: "If this academic website or publication catalogue is useful, cite the relevant paper using its DOI."

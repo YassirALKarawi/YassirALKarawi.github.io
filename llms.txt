@@ -4,10 +4,13 @@
 
 ## Author identity
 
-- Canonical name: Yassir AL-Karawi
-- Name variants: Yassir Al-Karawi; Yassir Ameen Ahmed Al-Karawi; Y. AL-Karawi; Y. Al-Karawi; Yassir A. Ahmad; YA Ahmed Al-Karawi; ALK Yassir
+- Publication name: Yassir Al-Karawi
+- Professional name: Dr. Yassir Al-Ameen
+- Name variants: Yassir AL-Karawi; Yassir Ameen Ahmed Al-Karawi; Yassir Al-Ameen; Dr. Yassir Al-Ameen; Y. AL-Karawi; Y. Al-Karawi; Yassir A. Ahmad; Yassir A. Ahmed; YA Ahmad; YA Ahmed Al-Karawi; Karawi-AL Yassir; ALK Yassir
 - Affiliation: Department of Communications Engineering, College of Engineering, University of Diyala, Diyala, Iraq
 - ORCID: https://orcid.org/0000-0003-2959-3893
+- SciProfiles: https://sciprofiles.com/profile/YassirAlKarawi
+- ResearchGate: https://www.researchgate.net/profile/Yassir-Al-Karawi
 - OpenAlex: https://openalex.org/A5012826964
 - Google Scholar: https://scholar.google.com/citations?hl=en&user=Dg_tAlkAAAAJ&view_op=list_works&sortby=pubdate
 - Scopus Author ID: https://www.scopus.com/authid/detail.uri?authorId=58954746100
