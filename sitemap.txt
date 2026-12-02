@@ -1,5 +1,5 @@
-https://yassiralkarawi.github.io/5g-lab/
 https://yassiralkarawi.github.io/
+https://yassiralkarawi.github.io/5g-lab/
 https://yassiralkarawi.github.io/publications.html
 https://yassiralkarawi.github.io/topics.html
 https://yassiralkarawi.github.io/topics/artificial-intelligence-deep-learning-networks.html
@@ -30,6 +30,11 @@ https://yassiralkarawi.github.io/research/haps-terrestrial-coexistence-5-8ghz.ht
 https://yassiralkarawi.github.io/research/optimizing-haps-terrestrial-coexistence-5-8ghz.html
 https://yassiralkarawi.github.io/research/propagation-models-lte-advanced.html
 https://yassiralkarawi.github.io/research/atpc-haps-terrestrial-5-7ghz.html
+https://yassiralkarawi.github.io/learning/lectures/
+https://yassiralkarawi.github.io/learning/lectures/en.html
+https://yassiralkarawi.github.io/learning/labs/
+https://yassiralkarawi.github.io/learning/labs/en.html
+https://yassiralkarawi.github.io/learning/digital-communications/academy/
 https://yassiralkarawi.github.io/learning/digital-communications/rates-symbols-supplement.html
 https://yassiralkarawi.github.io/learning/
 https://yassiralkarawi.github.io/learning/communications-studio.html
@@ -50,8 +55,3 @@ https://yassiralkarawi.github.io/learning/digital-communications/ofdm.html
 https://yassiralkarawi.github.io/learning/digital-communications/synchronization-equalization.html
 https://yassiralkarawi.github.io/learning/digital-communications/integrated-link-design.html
 https://yassiralkarawi.github.io/learning/digital-communications/question-bank.html
-https://yassiralkarawi.github.io/learning/digital-communications/academy/
-https://yassiralkarawi.github.io/learning/lectures/
-https://yassiralkarawi.github.io/learning/lectures/en.html
-https://yassiralkarawi.github.io/learning/labs/
-https://yassiralkarawi.github.io/learning/labs/en.html
