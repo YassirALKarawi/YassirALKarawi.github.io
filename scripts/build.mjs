@@ -282,7 +282,7 @@ const publications = [
     title: "On the Trade-offs of 5G Networks and Beyond",
     authors: ["Yassir Ameen Ahmed Al-Karawi", "Montadar Abas Taher", "Riyadh Khlf Ahmed"],
     year: 2021,
-    date: "2021-03-16",
+    date: "2021-02-01",
     venue: "IOP Conference Series: Materials Science and Engineering",
     publisher: "IOP Publishing",
     type: "Conference paper",

@@ -311,7 +311,7 @@ These editorial guides are not additional published papers. Cite the original DO
 - Status: Published Conference paper
 - Authors: Yassir Ameen Ahmed Al-Karawi; Montadar Abas Taher; Riyadh Khlf Ahmed
 - Venue: IOP Conference Series: Materials Science and Engineering
-- Publication date: 2021-03-16
+- Publication date: 2021-02-01
 - Summary: An examination of engineering trade-offs that shape fifth-generation mobile networks and their evolution beyond 5G.
 - Editorial research context: The paper examines green mobile-network design as a set of competing engineering and economic objectives. Energy efficiency is considered alongside deployment cost and service performance, rather than as an isolated target. Numerical analysis examines relationships involving power, bandwidth, spectral efficiency, delay, carbon emissions, deployment cost and revenue. The scope connects technical network choices with the cost considerations faced by operators and investors. The work highlights trade-offs between greener operation and cost efficiency. Its abstract does not establish a single configuration that is optimal for every network, or give a universal percentage improvement.
 - Summary basis: Paraphrase of linked abstract; not verbatim
