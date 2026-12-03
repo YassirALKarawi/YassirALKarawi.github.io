@@ -149,6 +149,9 @@
           "@id": "https://yassiralkarawi.github.io/research/ofdm-papr-cyclic-prefix-shifting.html#article"
         },
         {
+          "@id": "https://yassiralkarawi.github.io/research/haps-diyala-city-coverage.html#article"
+        },
+        {
           "@id": "https://yassiralkarawi.github.io/research/dca-haps-terrestrial-5850-7075.html#article"
         },
         {
@@ -2476,6 +2479,103 @@
         "@type": "WebPage",
         "name": "Publisher / repository record",
         "url": "https://indjst.org/articles/reducing-papr-of-ofdm-systems-using-cyclic-prefix-shifting-algorithm"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://yassiralkarawi.github.io/research/haps-diyala-city-coverage.html#article",
+      "headline": "Design and implementation of High Altitude Platform Systems to cover Diyala City",
+      "name": "Design and implementation of High Altitude Platform Systems to cover Diyala City",
+      "description": "A study of spectrum sharing between high altitude platform and terrestrial systems in the 2.4 GHz band, examining interference and coverage for Ba’qubah in Diyala and how the placement of platforms and towers affects the two systems. The paper considers how aerial and terrestrial links can provide coverage for Ba’qubah. It examines the relationship between interference, coverage area and the relative placement of high altitude platforms and ground towers. The abstract describes a study of HAPS and terrestrial systems in the 2.4 GHz band, using changes in height and separation to examine interference and signal coverage.",
+      "datePublished": "2017-03",
+      "dateModified": "2026-10-04",
+      "inLanguage": "en",
+      "creativeWorkStatus": "Published",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://yassiralkarawi.github.io/#person",
+          "name": "Yassir Al-Karawi",
+          "alternateName": "Yassir A. Ahmed",
+          "sameAs": [
+            "https://orcid.org/0000-0003-2959-3893",
+            "https://sciprofiles.com/profile/YassirAlKarawi",
+            "https://www.researchgate.net/profile/Yassir-Al-Karawi",
+            "https://openalex.org/A5012826964",
+            "https://scholar.google.com/citations?hl=en\u0026user=Dg_tAlkAAAAJ\u0026view_op=list_works\u0026sortby=pubdate",
+            "https://www.scopus.com/authid/detail.uri?authorId=58954746100",
+            "https://www.webofscience.com/wos/author/record/O-2498-2016",
+            "https://www.semanticscholar.org/author/Yassir-Al%E2%80%90Karawi/1414260996"
+          ]
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "American Journal of Engineering Research"
+      },
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "American Journal of Engineering Research",
+        "issn": "2320-0847"
+      },
+      "sameAs": [
+        "https://ajer.org/papers/v6%2803%29/G06033741.pdf"
+      ],
+      "isAccessibleForFree": true,
+      "pagination": "37-41",
+      "keywords": [
+        "HAPS",
+        "High Altitude Platforms",
+        "Airship",
+        "Terrestrial Systems",
+        "Interference",
+        "Spectrum Sharing",
+        "2.4 GHz Band",
+        "Diyala"
+      ],
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "HAPS"
+        },
+        {
+          "@type": "Thing",
+          "name": "High Altitude Platforms"
+        },
+        {
+          "@type": "Thing",
+          "name": "Airship"
+        },
+        {
+          "@type": "Thing",
+          "name": "Terrestrial Systems"
+        },
+        {
+          "@type": "Thing",
+          "name": "Interference"
+        },
+        {
+          "@type": "Thing",
+          "name": "Spectrum Sharing"
+        },
+        {
+          "@type": "Thing",
+          "name": "2.4 GHz Band"
+        },
+        {
+          "@type": "Thing",
+          "name": "Diyala"
+        }
+      ],
+      "url": "https://yassiralkarawi.github.io/research/haps-diyala-city-coverage.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://yassiralkarawi.github.io/research/haps-diyala-city-coverage.html"
+      },
+      "subjectOf": {
+        "@type": "WebPage",
+        "name": "Publisher / repository record",
+        "url": "https://ajer.org/papers/v6%2803%29/G06033741.pdf"
       }
     },
     {

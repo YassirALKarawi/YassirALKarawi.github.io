@@ -482,6 +482,31 @@ KW  - Bit Error Rate
 KW  - Computational Complexity
 ER  -
 
+TY  - JOUR
+TI  - Design and implementation of High Altitude Platform Systems to cover Diyala City
+AU  - Yassir A. Ahmed
+PY  - 2017
+JO  - American Journal of Engineering Research
+PB  - American Journal of Engineering Research
+DA  - 2017/03
+VL  - 6
+IS  - 3
+SP  - 37
+EP  - 41
+SN  - 2320-0847
+UR  - https://ajer.org/papers/v6%2803%29/G06033741.pdf
+L2  - https://ajer.org/papers/v6%2803%29/G06033741.pdf
+AB  - A study of spectrum sharing between high altitude platform and terrestrial systems in the 2.4 GHz band, examining interference and coverage for Ba’qubah in Diyala and how the placement of platforms and towers affects the two systems.
+KW  - HAPS
+KW  - High Altitude Platforms
+KW  - Airship
+KW  - Terrestrial Systems
+KW  - Interference
+KW  - Spectrum Sharing
+KW  - 2.4 GHz Band
+KW  - Diyala
+ER  -
+
 TY  - CPAPER
 TI  - Applicability of DCA in HAPS-Based Systems in the 5850–7075 MHz Band
 AU  - M. Mokayef

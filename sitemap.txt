@@ -25,6 +25,7 @@ https://yassiralkarawi.github.io/research/trade-offs-5g-networks-beyond.html
 https://yassiralkarawi.github.io/research/efficient-fir-filter-fpga.html
 https://yassiralkarawi.github.io/research/welch-dct-energy-detection-cognitive-radio.html
 https://yassiralkarawi.github.io/research/ofdm-papr-cyclic-prefix-shifting.html
+https://yassiralkarawi.github.io/research/haps-diyala-city-coverage.html
 https://yassiralkarawi.github.io/research/dca-haps-terrestrial-5850-7075.html
 https://yassiralkarawi.github.io/research/haps-terrestrial-coexistence-5-8ghz.html
 https://yassiralkarawi.github.io/research/optimizing-haps-terrestrial-coexistence-5-8ghz.html

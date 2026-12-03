@@ -156,6 +156,16 @@ export const researchContext = {
     additionalKeywords: ["Selected Mapping", "Bit Error Rate", "Computational Complexity"],
     sources: [{ label: "Publisher abstract and article", url: "https://indjst.org/articles/reducing-papr-of-ofdm-systems-using-cyclic-prefix-shifting-algorithm" }]
   },
+  "haps-diyala-city-coverage": {
+    basis: "abstract",
+    overview: "The paper considers how aerial and terrestrial links can provide coverage for Ba’qubah. It examines the relationship between interference, coverage area and the relative placement of high altitude platforms and ground towers.",
+    approach: "The abstract describes a study of HAPS and terrestrial systems in the 2.4 GHz band, using changes in height and separation to examine interference and signal coverage.",
+    reviewedAt: "2026-12-03",
+    sources: [
+      { label: "AJER: original article and abstract", url: "https://ajer.org/papers/v6%2803%29/G06033741.pdf" },
+      { label: "AJER: March 2017 issue and publication details", url: "https://www.ajer.org/v6%2803%29.html" }
+    ]
+  },
   "dca-haps-terrestrial-5850-7075": {
     basis: "scope",
     overview: "This conference paper concerns the applicability of dynamic channel assignment to high-altitude platform systems in the 5850–7075 MHz band. It belongs to the author's spectrum-sharing work on HAPS and terrestrial communications. Its focus is channel assignment, distinct from the related paper on automatic transmit-power control.",

@@ -30,7 +30,7 @@ Cybersecurity; artificial intelligence; deep learning; machine learning; reinfor
 - RIS: https://yassiralkarawi.github.io/publications.ris
 - Atom feed: https://yassiralkarawi.github.io/feed.xml
 
-## Published works (24)
+## Published works (25)
 
 ## Research topic guides
 
@@ -371,6 +371,22 @@ These editorial guides are not additional published papers. Cite the original DO
 - Publisher / repository record: https://indjst.org/articles/reducing-papr-of-ofdm-systems-using-cyclic-prefix-shifting-algorithm
 - BibTeX: https://yassiralkarawi.github.io/research/ofdm-papr-cyclic-prefix-shifting.bib
 - RIS: https://yassiralkarawi.github.io/research/ofdm-papr-cyclic-prefix-shifting.ris
+
+### Design and implementation of High Altitude Platform Systems to cover Diyala City
+
+- Status: Published Journal article
+- Authors: Yassir A. Ahmed
+- Venue: American Journal of Engineering Research
+- Publication date: 2017-03
+- Summary: A study of spectrum sharing between high altitude platform and terrestrial systems in the 2.4 GHz band, examining interference and coverage for Ba’qubah in Diyala and how the placement of platforms and towers affects the two systems.
+- Editorial research context: The paper considers how aerial and terrestrial links can provide coverage for Ba’qubah. It examines the relationship between interference, coverage area and the relative placement of high altitude platforms and ground towers. The abstract describes a study of HAPS and terrestrial systems in the 2.4 GHz band, using changes in height and separation to examine interference and signal coverage.
+- Summary basis: Paraphrase of linked abstract; not verbatim
+- Sources: https://ajer.org/papers/v6%2803%29/G06033741.pdf; https://www.ajer.org/v6%2803%29.html
+- Research keywords: HAPS; High Altitude Platforms; Airship; Terrestrial Systems; Interference; Spectrum Sharing; 2.4 GHz Band; Diyala
+- Canonical record: https://yassiralkarawi.github.io/research/haps-diyala-city-coverage.html
+- Publisher / repository record: https://ajer.org/papers/v6%2803%29/G06033741.pdf
+- BibTeX: https://yassiralkarawi.github.io/research/haps-diyala-city-coverage.bib
+- RIS: https://yassiralkarawi.github.io/research/haps-diyala-city-coverage.ris
 
 ### Applicability of DCA in HAPS-Based Systems in the 5850–7075 MHz Band
 

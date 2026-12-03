@@ -334,6 +334,25 @@ const publications = [
     summary: "A cyclic-prefix shifting algorithm for reducing the peak-to-average power ratio in orthogonal frequency-division multiplexing systems."
   },
   {
+    slug: "haps-diyala-city-coverage",
+    title: "Design and implementation of High Altitude Platform Systems to cover Diyala City",
+    authors: ["Yassir A. Ahmed"],
+    year: 2017,
+    date: "2017-03",
+    publicationMonth: 3,
+    venue: "American Journal of Engineering Research",
+    publisher: "American Journal of Engineering Research",
+    type: "Journal article",
+    volume: "6",
+    issue: "3",
+    firstPage: "37",
+    lastPage: "41",
+    issn: "2320-0847",
+    repositoryUrl: "https://ajer.org/papers/v6%2803%29/G06033741.pdf",
+    themes: ["HAPS", "Spectrum Coexistence"],
+    summary: "A study of spectrum sharing between high altitude platform and terrestrial systems in the 2.4 GHz band, examining interference and coverage for Ba’qubah in Diyala and how the placement of platforms and towers affects the two systems."
+  },
+  {
     slug: "dca-haps-terrestrial-5850-7075",
     title: "Applicability of DCA in HAPS-Based Systems in the 5850–7075 MHz Band",
     authors: ["M. Mokayef", "W. A. Hassan", "Y. A. Ahmad", "T. A. Rahman"],
@@ -417,6 +436,7 @@ const publicationKeywords = {
   "efficient-fir-filter-fpga": ["FIR Filter Architecture", "FPGA Implementation", "Finite Impulse Response", "Digital Signal Processing", "Hardware Acceleration", "High-Speed Filtering", "Resource-Efficient Design", "Real-Time Signal Processing"],
   "welch-dct-energy-detection-cognitive-radio": ["Energy Detection", "Welch's DCT Algorithm", "Cognitive Radio", "Spectrum Sensing", "Discrete Cosine Transform", "Signal Detection", "Wireless Communications", "Dynamic Spectrum Access"],
   "ofdm-papr-cyclic-prefix-shifting": ["OFDM", "Peak-to-Average Power Ratio", "PAPR Reduction", "Cyclic Prefix Shifting", "Multicarrier Communications", "Power Amplifier Efficiency", "Wireless Communications", "Signal Processing"],
+  "haps-diyala-city-coverage": ["HAPS", "High Altitude Platforms", "Airship", "Terrestrial Systems", "Interference", "Spectrum Sharing", "2.4 GHz Band", "Diyala"],
   "dca-haps-terrestrial-5850-7075": ["High-Altitude Platform Systems", "Dynamic Channel Assignment", "HAPS", "Spectrum Sharing", "Terrestrial Systems", "5850–7075 MHz Band", "Interference Management", "Wireless Networks"],
   "haps-terrestrial-coexistence-5-8ghz": ["High-Altitude Platform Systems", "HAPS", "Terrestrial Systems", "Spectrum Coexistence", "5.8 GHz Band", "Interference Mitigation", "Spectrum Sharing", "Wireless Communications"],
   "optimizing-haps-terrestrial-coexistence-5-8ghz": ["High-Altitude Platform Systems", "HAPS", "Terrestrial Systems", "Spectrum Coexistence", "5.8 GHz Band", "Coexistence Optimisation", "Interference Management", "Spectrum Sharing"],
@@ -503,6 +523,7 @@ function bibtex(pub) {
     `  ${venueField.padEnd(9)} = {${pub.venue}},`,
     `  year      = {${pub.year}},`
   ];
+  if (pub.publicationMonth) lines.push(`  month     = {${pub.publicationMonth}},`);
   if (pub.volume) lines.push(`  volume    = {${pub.volume}},`);
   if (pub.issue) lines.push(`  number    = {${pub.issue}},`);
   if (pub.firstPage) lines.push(`  pages     = {${pub.firstPage}${pub.lastPage ? `--${pub.lastPage}` : ""}},`);
@@ -510,7 +531,7 @@ function bibtex(pub) {
   if (pub.issn) lines.push(`  issn      = {${pub.issn}},`);
   if (pub.doi) lines.push(`  doi       = {${pub.doi}},`);
   if (pub.license) lines.push(`  license   = {${licenseName(pub.license)}},`);
-  lines.push(`  url       = {${doiUrl(pub) || `${siteUrl}/research/${pub.slug}.html`}}`);
+  lines.push(`  url       = {${doiUrl(pub) || pub.repositoryUrl || `${siteUrl}/research/${pub.slug}.html`}}`);
   lines.push("}");
   return lines.join("\n");
 }
@@ -524,6 +545,7 @@ function ris(pub) {
     `${pub.type === "Journal article" ? "JO" : "T2"}  - ${pub.venue}`,
     `PB  - ${pub.publisher}`
   ];
+  if (pub.publicationMonth) lines.push(`DA  - ${pub.year}/${String(pub.publicationMonth).padStart(2, "0")}`);
   if (pub.volume) lines.push(`VL  - ${pub.volume}`);
   if (pub.issue) lines.push(`IS  - ${pub.issue}`);
   if (pub.articleNumber) lines.push(`C7  - ${pub.articleNumber}`);
@@ -531,7 +553,7 @@ function ris(pub) {
   if (pub.lastPage) lines.push(`EP  - ${pub.lastPage}`);
   if (pub.issn) lines.push(`SN  - ${pub.issn}`);
   if (pub.doi) lines.push(`DO  - ${pub.doi}`);
-  lines.push(`UR  - ${doiUrl(pub) || `${siteUrl}/research/${pub.slug}.html`}`);
+  lines.push(`UR  - ${doiUrl(pub) || pub.repositoryUrl || `${siteUrl}/research/${pub.slug}.html`}`);
   if (pub.repositoryUrl) lines.push(`L2  - ${pub.repositoryUrl}`);
   lines.push(`AB  - ${pub.originalAbstract?.text || pub.summary}`);
   if (pub.originalAbstract) lines.push(`N1  - Original abstract: ${pub.originalAbstract.sourceUrl}; CC BY 4.0: ${pub.originalAbstract.license}; ${pub.originalAbstract.changes}`);
@@ -789,7 +811,7 @@ function publicationsPage() {
   return `${head({ title: `Publications | ${author}`, description, canonical: "/publications.html", extra: `<script type="application/ld+json">${graph}</script>` })}
 <body>${nav("Publications")}
 <main id="main">
-  <section class="page-hero"><div class="container"><p class="eyebrow"><span></span> Scholarly record · Updated ${siteUpdated}</p><h1>Publications</h1><p>Explore ${publications.length} published works on cybersecurity, artificial intelligence, deep learning, Open RAN, quantum networks, optical monitoring and signal processing. Each record links to its DOI and citation files.</p></div></section>
+  <section class="page-hero"><div class="container"><p class="eyebrow"><span></span> Scholarly record · Updated ${siteUpdated}</p><h1>Publications</h1><p>Explore ${publications.length} published works on cybersecurity, artificial intelligence, deep learning, Open RAN, quantum networks, optical monitoring and signal processing. Each record links to its sources and citation files.</p></div></section>
   <section class="publication-browser"><div class="container">
     <section aria-label="Research topic guides"><h2>Explore by research question</h2>${topicLinks()}</section>
     <div class="filter-panel">
@@ -881,7 +903,7 @@ function publicationPage(pub) {
   return `${head({ title: pageTitle, description, canonical, extra: `${citationMeta}<script type="application/ld+json">${scholarlyJson}</script>` })}
 <body>${nav("Publications")}
 <main id="main">
-  <section class="record-hero"><div class="container record-grid"><div><a class="back-link" href="/publications.html">${icon("arrow")} All publications</a><div class="record-meta"><span>Published</span><span>${pub.year}</span><span>${escapeHtml(pub.type)}</span><span>${escapeHtml(pub.publisher)}</span></div><h1 class="citation_title">${escapeHtml(pub.title)}</h1><p class="record-authors citation_author">${escapeHtml(pub.authors.join(" · "))}</p><p class="record-venue">${escapeHtml(pub.venue)}</p>${tags(pub.themes)}<div class="record-actions">${pub.doi ? `<a class="button primary" href="${doiUrl(pub)}">Open publisher record ${icon("external")}</a>` : ""}${pub.repositoryUrl ? `<a class="button secondary" href="${pub.repositoryUrl}">Open full text ${icon("external")}</a>` : ""}<button class="button secondary copy-citation" type="button" data-copy="${escapeHtml(bibtex(pub))}">Copy BibTeX</button></div></div><aside class="record-id" aria-label="Publication identifiers"><span>Persistent record</span>${pub.doi ? `<strong>DOI</strong><a href="${doiUrl(pub)}">${escapeHtml(pub.doi)}</a>` : `<strong>Indexed record</strong><p>No DOI is recorded for this conference item.</p>`}<i></i><strong>Author identity</strong><a href="${orcidUrl}">ORCID 0000-0003-2959-3893</a><a href="${openAlexUrl}">OpenAlex A5012826964</a></aside></div></section>
+  <section class="record-hero"><div class="container record-grid"><div><a class="back-link" href="/publications.html">${icon("arrow")} All publications</a><div class="record-meta"><span>Published</span><span>${pub.year}</span><span>${escapeHtml(pub.type)}</span><span>${escapeHtml(pub.publisher)}</span></div><h1 class="citation_title">${escapeHtml(pub.title)}</h1><p class="record-authors citation_author">${escapeHtml(pub.authors.join(" · "))}</p><p class="record-venue">${escapeHtml(pub.venue)}</p>${tags(pub.themes)}<div class="record-actions">${pub.doi ? `<a class="button primary" href="${doiUrl(pub)}">Open publisher record ${icon("external")}</a>` : ""}${pub.repositoryUrl ? `<a class="button secondary" href="${pub.repositoryUrl}">Open full text ${icon("external")}</a>` : ""}<button class="button secondary copy-citation" type="button" data-copy="${escapeHtml(bibtex(pub))}">Copy BibTeX</button></div></div><aside class="record-id" aria-label="Publication identifiers"><span>Persistent record</span>${pub.doi ? `<strong>DOI</strong><a href="${doiUrl(pub)}">${escapeHtml(pub.doi)}</a>` : `<strong>Indexed record</strong><p>No DOI is recorded for this ${pub.type === "Journal article" ? "journal article" : "conference item"}.</p>`}<i></i><strong>Author identity</strong><a href="${orcidUrl}">ORCID 0000-0003-2959-3893</a><a href="${openAlexUrl}">OpenAlex A5012826964</a></aside></div></section>
   <section class="section record-body"><div class="container record-content"><article><p class="section-label">Research context</p><h2>Plain-language summary</h2><p class="record-summary">${escapeHtml(pub.summary)}</p>${originalAbstractHtml(pub)}${researchContextHtml(pub)}<section class="record-keywords" aria-labelledby="keywords-${pub.slug}"><h2 id="keywords-${pub.slug}">Research keywords</h2>${tags(pub.keywords)}</section><div class="citation-block"><div><h2>Citation</h2><p>Use the DOI whenever available to ensure that citations are attributed to the canonical publication record.</p></div><pre><code>${escapeHtml(bibtex(pub))}</code></pre><button class="copy-citation" type="button" data-copy="${escapeHtml(bibtex(pub))}">Copy BibTeX</button></div></article><aside class="record-aside" aria-label="Publication discovery links"><h2>Discoverability</h2>${pub.repositoryUrl ? `<a href="${pub.repositoryUrl}">Publisher / repository record ${icon("external")}</a>` : ""}<a href="https://scholar.google.com/scholar?q=${encodeURIComponent(pub.title)}">Search in Google Scholar ${icon("external")}</a><a href="${pub.doi ? `https://api.openalex.org/works/https://doi.org/${pub.doi}` : `https://openalex.org/works?search=${encodeURIComponent(pub.title)}`}">OpenAlex lookup ${icon("external")}</a><a href="https://www.semanticscholar.org/search?q=${encodeURIComponent(pub.title)}">Semantic Scholar search ${icon("external")}</a><a href="${orcidUrl}">Author ORCID ${icon("external")}</a>${topics.some(topic => topicSlugs(topic).includes(pub.slug)) ? `<h2>Research topics</h2>${topics.filter(topic => topicSlugs(topic).includes(pub.slug)).map(topic => `<a href="${topicPath(topic)}">${escapeHtml(topic.title)}</a>`).join("")}` : ""}<h2>Citation files</h2><a href="/research/${pub.slug}.bib">Download BibTeX ${icon("external")}</a><a href="/research/${pub.slug}.ris">Download RIS ${icon("external")}</a></aside></div></section>
   ${related.length ? `<section class="section related-section"><div class="container"><div class="section-heading"><div><p class="section-label">Related work</p><h2>Explore connected publications</h2></div></div><div class="featured-publications">${related.map(item => publicationCard(item, true)).join("")}</div></div></section>` : ""}
 </main>${pageEnd()}`;

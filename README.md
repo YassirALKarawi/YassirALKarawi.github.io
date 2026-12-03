@@ -23,7 +23,7 @@ The ORCID record links the publication-name variants to the same researcher. Aut
 ## What is included
 
 - Responsive academic homepage
-- Searchable catalogue of 24 publications
+- Searchable catalogue of 25 publications
 - A dedicated, machine-readable HTML record for every publication
 - Highwire citation metadata and Schema.org JSON-LD
 - BibTeX copy controls

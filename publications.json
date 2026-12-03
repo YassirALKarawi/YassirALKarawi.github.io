@@ -1058,6 +1058,56 @@
     }
   },
   {
+    "slug": "haps-diyala-city-coverage",
+    "title": "Design and implementation of High Altitude Platform Systems to cover Diyala City",
+    "authors": [
+      "Yassir A. Ahmed"
+    ],
+    "year": 2017,
+    "date": "2017-03",
+    "publicationMonth": 3,
+    "venue": "American Journal of Engineering Research",
+    "publisher": "American Journal of Engineering Research",
+    "type": "Journal article",
+    "volume": "6",
+    "issue": "3",
+    "firstPage": "37",
+    "lastPage": "41",
+    "issn": "2320-0847",
+    "repositoryUrl": "https://ajer.org/papers/v6%2803%29/G06033741.pdf",
+    "themes": [
+      "HAPS",
+      "Spectrum Coexistence"
+    ],
+    "summary": "A study of spectrum sharing between high altitude platform and terrestrial systems in the 2.4 GHz band, examining interference and coverage for Ba’qubah in Diyala and how the placement of platforms and towers affects the two systems.",
+    "keywords": [
+      "HAPS",
+      "High Altitude Platforms",
+      "Airship",
+      "Terrestrial Systems",
+      "Interference",
+      "Spectrum Sharing",
+      "2.4 GHz Band",
+      "Diyala"
+    ],
+    "researchContext": {
+      "basis": "abstract",
+      "overview": "The paper considers how aerial and terrestrial links can provide coverage for Ba’qubah. It examines the relationship between interference, coverage area and the relative placement of high altitude platforms and ground towers.",
+      "approach": "The abstract describes a study of HAPS and terrestrial systems in the 2.4 GHz band, using changes in height and separation to examine interference and signal coverage.",
+      "reviewedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "AJER: original article and abstract",
+          "url": "https://ajer.org/papers/v6%2803%29/G06033741.pdf"
+        },
+        {
+          "label": "AJER: March 2017 issue and publication details",
+          "url": "https://www.ajer.org/v6%2803%29.html"
+        }
+      ]
+    }
+  },
+  {
     "slug": "dca-haps-terrestrial-5850-7075",
     "title": "Applicability of DCA in HAPS-Based Systems in the 5850–7075 MHz Band",
     "authors": [
