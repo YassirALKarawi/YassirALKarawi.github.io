@@ -472,6 +472,7 @@ const profiles = [
   ["Scopus", "Author ID 58954746100", "https://www.scopus.com/authid/detail.uri?authorId=58954746100"],
   ["Web of Science", "ResearcherID O-2498-2016", "https://www.webofscience.com/wos/author/record/O-2498-2016"],
   ["OpenAlex", "Author ID A5012826964", "https://openalex.org/A5012826964"],
+  ["DBLP", "Computer science bibliography · PID 309/6830", "https://dblp.org/pid/309/6830.html"],
   ["Semantic Scholar", "AI-powered research profile", "https://www.semanticscholar.org/author/Yassir-Al%E2%80%90Karawi/1414260996"],
   ["Academia.edu", "Research profile", "https://uodiyala.academia.edu/YassirAAhmad"],
   ["GitHub", "@YassirALKarawi", "https://github.com/YassirALKarawi"],
