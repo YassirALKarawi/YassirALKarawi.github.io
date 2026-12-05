@@ -744,7 +744,7 @@ function homePage() {
     knowsAbout: researchExpertise
   }, 2);
   const description = "Academic homepage of Dr. Yassir AL-Karawi, Assistant Professor of Communications Engineering at the University of Diyala, researching Open RAN, 5G/6G, quantum communications, AI-native networks, and optical systems.";
-  return `${head({ title: "Dr. Yassir Al-Ameen | Yassir Al-Karawi — Research & Teaching", description: "Dr. Yassir Al-Ameen, publishing as Yassir Al-Karawi: cybersecurity, AI, Open RAN, 6G and quantum communications. Research papers, software, courses and virtual labs.", extra: `<link rel="stylesheet" href="/assets/teaching-directory.css?v=directory2"><link rel="me" href="https://orcid.org/0000-0003-2959-3893"><link rel="me" href="https://sciprofiles.com/profile/YassirAlKarawi"><script type="application/ld+json">${personJson}</script>` })}
+  return `${head({ title: "Dr. Yassir Al-Ameen | Yassir Al-Karawi — Research & Teaching", description: "Dr. Yassir Al-Ameen, publishing as Yassir Al-Karawi: cybersecurity, AI, Open RAN, 6G and quantum communications research, software and courses.", extra: `<link rel="stylesheet" href="/assets/teaching-directory.css?v=directory2"><link rel="me" href="https://orcid.org/0000-0003-2959-3893"><link rel="me" href="https://sciprofiles.com/profile/YassirAlKarawi"><script type="application/ld+json">${personJson}</script>` })}
 <body>${nav("Home")}
 <main id="main">
   <section class="hero">
@@ -802,7 +802,7 @@ function publicationsPage() {
   const years = [...new Set(publications.map(p => p.year))].sort((a, b) => b - a);
   const types = [...new Set(publications.map(p => p.type))];
   const themes = [...new Set(publications.flatMap(p => p.themes))].sort();
-  const description = `Published research by ${author} on cybersecurity, artificial intelligence, deep learning, Open RAN, quantum communications and optical networks. DOIs and citations.`;
+  const description = `Published research by ${author}: cybersecurity, AI, deep learning, Open RAN, quantum communications and optical networks, with DOIs.`;
   const graph = safeJsonLd({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
