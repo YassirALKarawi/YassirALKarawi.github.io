@@ -12,7 +12,7 @@ const author = "Yassir Al-Karawi";
 const professionalName = "Dr. Yassir Al-Ameen";
 const authorAliases = ["Yassir AL-Karawi", "Yassir Ameen Ahmed Al-Karawi", "Yassir Al-Ameen", "Dr. Yassir Al-Ameen", "Y. AL-Karawi", "Y. Al-Karawi", "Yassir A. Ahmad", "Yassir A. Ahmed", "YA Ahmad", "YA Ahmed Al-Karawi", "Karawi-AL Yassir", "ALK Yassir"];
 const profileImage = `${siteUrl}/assets/yassir-personal.jpg`;
-const siteUpdated = "2026-10-04";
+const siteUpdated = "2026-12-05";
 const researchExpertise = ["Cybersecurity", "Artificial Intelligence", "Deep Learning", "Machine Learning", "Reinforcement Learning", "Quantum Neural Networks", "Open RAN", "5G", "6G", "Digital Twins", "Quantum Communications", "Quantum Key Distribution", "Optical Performance Monitoring", "Wireless Communications"];
 const orcidUrl = "https://orcid.org/0000-0003-2959-3893";
 const openAlexUrl = "https://openalex.org/A5012826964";
@@ -466,6 +466,7 @@ for (const pub of publications) {
 
 const profiles = [
   ["ORCID", "0000-0003-2959-3893", "https://orcid.org/0000-0003-2959-3893"],
+  ["Kudos", "Research stories", "https://www.growkudos.com/profile/yassir_ameen_ahmed_al-karawi"],
   ["SciProfiles", "Research profile and scholarly network", "https://sciprofiles.com/profile/YassirAlKarawi"],
   ["Google Scholar", "Citation profile", "https://scholar.google.com/citations?hl=en&user=Dg_tAlkAAAAJ&view_op=list_works&sortby=pubdate"],
   ["ResearchGate", "Publications and research activity", "https://www.researchgate.net/profile/Yassir-Al-Karawi"],
@@ -474,7 +475,6 @@ const profiles = [
   ["OpenAlex", "Author ID A5012826964", "https://openalex.org/A5012826964"],
   ["DBLP", "Computer science bibliography · PID 309/6830", "https://dblp.org/pid/309/6830.html"],
   ["Semantic Scholar", "AI-powered research profile", "https://www.semanticscholar.org/author/Yassir-Al%E2%80%90Karawi/1414260996"],
-  ["Academia.edu", "Research profile", "https://uodiyala.academia.edu/YassirAAhmad"],
   ["GitHub", "@YassirALKarawi", "https://github.com/YassirALKarawi"],
   ["LinkedIn", "Professional profile", "https://www.linkedin.com/in/yassir-ameen-al-karawi-67501243/"],
   ["Facebook", "Public profile", "https://web.facebook.com/yassir.ameen.al.karawi"],
@@ -682,7 +682,7 @@ function footer() {
       <p class="footer-note">Research in cybersecurity, artificial intelligence, deep learning, Open RAN, 5G/6G, digital twins, quantum communications and optical networks.</p>
     </div>
     <div><h2>Academic identity</h2><a href="https://orcid.org/0000-0003-2959-3893" rel="me">ORCID</a><a href="https://sciprofiles.com/profile/YassirAlKarawi" rel="me">SciProfiles</a><a href="https://scholar.google.com/citations?hl=en&amp;user=Dg_tAlkAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="me">Google Scholar</a><a href="https://www.researchgate.net/profile/Yassir-Al-Karawi" rel="me">ResearchGate</a><a href="https://www.scopus.com/authid/detail.uri?authorId=58954746100">Scopus</a></div>
-    <div><h2>Connect</h2><a href="https://uodiyala.academia.edu/YassirAAhmad">Academia.edu</a><a href="https://www.linkedin.com/in/yassir-ameen-al-karawi-67501243/">LinkedIn</a><a href="https://web.facebook.com/yassir.ameen.al.karawi">Facebook</a><a href="https://www.instagram.com/yassiralameen/">Instagram</a><a href="https://github.com/YassirALKarawi">GitHub</a><a href="mailto:yassir_al-karawi_eng@uodiyala.edu.iq">Email</a></div>
+    <div><h2>Connect</h2><a href="https://www.growkudos.com/profile/yassir_ameen_ahmed_al-karawi" rel="me">Kudos</a><a href="https://www.linkedin.com/in/yassir-ameen-al-karawi-67501243/">LinkedIn</a><a href="https://web.facebook.com/yassir.ameen.al.karawi">Facebook</a><a href="https://www.instagram.com/yassiralameen/">Instagram</a><a href="https://github.com/YassirALKarawi">GitHub</a><a href="mailto:yassir_al-karawi_eng@uodiyala.edu.iq">Email</a></div>
   </div>
   <div class="container footer-bottom"><span>© <span data-year></span> ${professionalName}</span><span>Publication name: <strong>${author}</strong></span></div>
 </footer>
@@ -1020,6 +1020,9 @@ Cybersecurity; artificial intelligence; deep learning; machine learning; reinfor
 - Atom feed: ${siteUrl}/feed.xml
 
 ## Published works (${publications.length})
+
+Full records, abstracts and DOIs are in "Publication records" below.
+${publications.map(pub => `- ${pub.title} (${pub.year}, ${pub.venue})${pub.doi ? ` — https://doi.org/${pub.doi}` : ""} — ${siteUrl}/research/${pub.slug}.html`).join("\n")}
 
 ## Research topic guides
 
